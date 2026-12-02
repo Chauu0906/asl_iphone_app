@@ -11,6 +11,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - run: flutter config --no-enable-swift-package-manager
       - run: flutter pub get
       - run: cd ios && pod install --repo-update
       - run: flutter build ios --release --no-codesign

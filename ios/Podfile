@@ -44,4 +44,5 @@ post_install do |installer|
       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
     end
   end
+  Dir.glob('Pods/Target Support Files/Pods-Runner/Pods-Runner.*.xcconfig').each { |f| File.write(f, File.read(f).gsub('-framework "TensorFlowLiteC"', '')) }
 end
